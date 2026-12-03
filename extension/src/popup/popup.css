@@ -1,0 +1,291 @@
+:root {
+  color-scheme: light;
+  --ink: #14212b;
+  --muted: #5d6d7c;
+  --line: #d5e0e6;
+  --paper: #f3f6f7;
+  --card: #ffffff;
+  --accent: #0c6b66;
+  --danger: #8d2f39;
+  --warn: #8a5a12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.header {
+  padding: 16px 16px 4px;
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 4px, #e8f4f2 5px 7px, transparent 8px),
+    #12343a;
+  box-shadow: inset 0 0 0 2px #1a8f88;
+}
+
+.name {
+  margin: 0;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+h2 {
+  margin: 14px 0 6px;
+  font-size: 12px;
+}
+
+.lede,
+.footer,
+.note,
+.disclaimer {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.lede {
+  margin: 10px 0 0;
+}
+
+.footer {
+  margin: 0 16px 14px;
+  font-size: 11px;
+}
+
+.panel {
+  margin: 12px 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 8px 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #12343a;
+  outline-offset: 2px;
+}
+
+#inspect-button {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 12px 16px;
+  padding: 10px 12px;
+}
+
+.local-label {
+  margin: 12px 0 0;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#sync-status[data-tone="error"],
+#login-error {
+  color: var(--danger);
+}
+
+#sync-status[data-tone="consent"] {
+  color: var(--warn);
+}
+
+#sync-status[data-tone="success"] {
+  color: var(--accent);
+}
+
+.history-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+
+#inspect-button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+#inspect-button:focus-visible {
+  outline: 2px solid #12343a;
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 2.6em;
+  margin: 0 16px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.status[data-tone="error"] {
+  color: var(--danger);
+}
+
+.status[data-tone="unsupported"] {
+  color: var(--warn);
+}
+
+.status[data-tone="complete"] {
+  color: var(--accent);
+}
+
+.result {
+  margin: 0 16px 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.result[hidden] {
+  display: none !important;
+}
+
+.meta {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.meta div {
+  display: grid;
+  gap: 2px;
+}
+
+.meta dt {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.meta dd {
+  margin: 0;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.count {
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.count span {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.count small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+ul {
+  max-height: 120px;
+  margin: 0;
+  padding-left: 18px;
+  overflow: auto;
+}
+
+li {
+  margin: 0 0 4px;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.party {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.disclaimer {
+  margin: 12px 0 0;
+  font-size: 11px;
+}

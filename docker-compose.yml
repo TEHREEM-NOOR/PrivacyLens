@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: privacylens-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-privacylens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_local_password}
+      POSTGRES_DB: ${POSTGRES_DB:-privacylens}
+    ports:
+      # Bound exclusively to localhost; never expose PostgreSQL publicly
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - privacylens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-privacylens} -d ${POSTGRES_DB:-privacylens}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  privacylens_pgdata:
+    name: privacylens_pgdata

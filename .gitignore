@@ -1,0 +1,42 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node / Frontend / Extension
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+extension/node_modules/
+extension/dist/
+npm-debug.log*
+
+# Local uploads & runtime scratch
+backend/uploads/
+*.apk
+*.log
+
+# Databases and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

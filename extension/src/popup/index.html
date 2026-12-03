@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PRIVACYLENS</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <p class="name">PRIVACYLENS</p>
+          <h1>Browser inspection</h1>
+        </div>
+      </div>
+      <p class="lede">
+        Reads browser-observed metadata for the active tab when you ask. This is not a complete privacy assessment.
+      </p>
+    </header>
+
+    <section id="account" class="panel">
+      <h2>Account</h2>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button id="login-button" type="submit">Sign in</button>
+        <p id="login-error" class="note" role="alert" hidden></p>
+      </form>
+      <div id="signed-in" hidden>
+        <p id="signed-in-email" class="note"></p>
+        <button id="logout-button" type="button">Log out</button>
+      </div>
+    </section>
+
+    <button id="inspect-button" type="button">Inspect Current Page</button>
+    <p id="status" class="status" role="status" data-tone="empty">
+      No inspection yet. Choose Inspect Current Page to read the active tab.
+    </p>
+
+    <section id="result" class="result" hidden>
+      <dl class="meta">
+        <div>
+          <dt>Title</dt>
+          <dd id="page-title"></dd>
+        </div>
+        <div>
+          <dt>URL</dt>
+          <dd id="page-url"></dd>
+        </div>
+        <div>
+          <dt>Origin</dt>
+          <dd id="page-origin"></dd>
+        </div>
+        <div>
+          <dt>Inspected</dt>
+          <dd id="inspected-at"></dd>
+        </div>
+      </dl>
+
+      <div class="counts">
+        <div class="count">
+          <span id="first-party-count"></span>
+          <small>First-party resources</small>
+        </div>
+        <div class="count">
+          <span id="third-party-count"></span>
+          <small>Third-party resources</small>
+        </div>
+      </div>
+      <p id="omitted-note" class="note" hidden></p>
+
+      <h2>Third-party origins</h2>
+      <p id="origins-empty" class="note" hidden></p>
+      <ul id="origin-list" hidden></ul>
+
+      <h2>Resource URLs</h2>
+      <p class="note">Query secrets are redacted. These are resource-timing names, not proof of what the requests contained.</p>
+      <p id="resources-empty" class="note" hidden></p>
+      <ul id="resource-list" hidden></ul>
+
+      <p id="disclaimer" class="disclaimer"></p>
+      <p class="local-label">On this device</p>
+    </section>
+
+    <section id="sync-panel" class="panel" hidden>
+      <h2>Sync Snapshot</h2>
+      <p id="sync-explanation" class="note"></p>
+      <p id="sync-signin-hint" class="note" hidden>
+        Sign in to sync this inspection. It stays on this device until you choose Sync Snapshot.
+      </p>
+      <button id="sync-button" type="button" hidden>Sync Snapshot</button>
+      <p id="sync-status" class="note" role="status"></p>
+    </section>
+
+    <section id="history" class="panel" hidden>
+      <h2>Saved snapshots</h2>
+      <p id="history-status" class="note">No saved snapshots yet.</p>
+      <ul id="history-list" hidden></ul>
+      <section id="stored-detail" hidden>
+        <p class="local-label">Previously stored</p>
+        <dl class="meta">
+          <div>
+            <dt>Title</dt>
+            <dd id="stored-title"></dd>
+          </div>
+          <div>
+            <dt>Origin</dt>
+            <dd id="stored-origin"></dd>
+          </div>
+          <div>
+            <dt>Inspected</dt>
+            <dd id="stored-time"></dd>
+          </div>
+        </dl>
+        <div class="counts">
+          <div class="count">
+            <span id="stored-first"></span>
+            <small>First-party resources</small>
+          </div>
+          <div class="count">
+            <span id="stored-third"></span>
+            <small>Third-party resources</small>
+          </div>
+        </div>
+        <ul id="stored-resources"></ul>
+      </section>
+    </section>
+
+    <p class="footer">Inspection stays on this device until you choose Sync Snapshot.</p>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
